@@ -250,10 +250,10 @@ Estados: ⬜ pendiente · 🟨 en curso · ✅ listo (fusionado en `develop`).
 
 | ID  | Responsable | Fecha límite | Estado       | PR / notas |
 |-----|-------------|--------------|--------------|------------|
-| T0  |             |              | ⬜ pendiente |            |
-| T0b |             |              | ⬜ pendiente |            |
-| T1  |             |              | ⬜ pendiente |            |
-| T2  |             |              | ⬜ pendiente |            |
+| T0  |     K       |              | ✅ listooooo |            |
+| T0b |     K       |              | ✅ listooooo |            |
+| T1  |     K       |              | ✅ listooooo |            |
+| T2  |     K       |              | ✅ listooooo |            |
 | T3  |             |              | ⬜ pendiente |            |
 | T4  |             |              | ⬜ pendiente |            |
 | T5  |             |              | ⬜ pendiente |            |
