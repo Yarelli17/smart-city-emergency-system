@@ -254,8 +254,8 @@ Estados: ⬜ pendiente · 🟨 en curso · ✅ listo (fusionado en `develop`).
 | T0b |     K       |              | ✅ listooooo |            |
 | T1  |     K       |              | ✅ listooooo |            |
 | T2  |     K       |              | ✅ listooooo |            |
-| T3  |             |              | ⬜ pendiente |            |
-| T4  |             |              | ⬜ pendiente |            |
+| T3  |     K       |              | ✅ listooooo |            |
+| T4  |     K       |              | ✅ listooooo |            |
 | T5  |             |              | ⬜ pendiente |            |
 | T6  |             |              | ⬜ pendiente |            |
 | T7  |             |              | ⬜ pendiente |            |
