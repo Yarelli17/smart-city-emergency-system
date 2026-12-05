@@ -33,10 +33,11 @@ def two_color(graph):
         queue = deque([start])
         while queue:
             vertex = queue.popleft()
-            for neighbor in sorted(neighbors[vertex]):
+            for neighbor in neighbors[vertex]:
                 if neighbor not in colors:
                     colors[neighbor] = 1 - colors[vertex]
                     queue.append(neighbor)
                 elif colors[neighbor] == colors[vertex]:
                     return BipartiteResult(False, colors, (vertex, neighbor))
     return BipartiteResult(True, colors)
+
