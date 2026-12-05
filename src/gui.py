@@ -26,7 +26,7 @@ class EmergencyApp:
         self.layout = None
         self.last_error = None
         root.title("Sistema de emergencias urbanas")
-        root.geometry("1220x850")
+        root.geometry("1180x760")
         root.minsize(1000, 720)
         root.configure(bg=PAPER)
         style = ttk.Style(root)
@@ -72,17 +72,18 @@ class EmergencyApp:
         ttk.Button(controls, text="Restaurar escenario", command=self.reload).pack(fill="x", pady=(8, 12))
         ttk.Label(controls, text="Los cambios solo afectan esta sesión.\nEl archivo original se conserva.",
                   foreground="#6b7165", wraplength=275).pack(anchor="w")
-        ttk.Separator(controls).pack(fill="x", pady=18)
-        for kind, label in [("estacion", "Estación"), ("hospital", "Hospital"), ("zona", "Incidente"), ("cruce", "Cruce")]:
-            ttk.Label(controls, text="●  " + label, foreground=COLORS[kind]).pack(anchor="w", pady=2)
         right = ttk.Frame(main)
         right.pack(side="left", fill="both", expand=True)
+        legend = ttk.Frame(right)
+        legend.pack(fill="x", pady=(0, 8))
+        for kind, label in [("estacion", "Estación"), ("hospital", "Hospital"), ("zona", "Incidente"), ("cruce", "Cruce")]:
+            ttk.Label(legend, text="● " + label, foreground=COLORS[kind]).pack(side="left", padx=(0, 18))
         self.canvas = tk.Canvas(right, bg="#fffefa", highlightthickness=1, highlightbackground="#d0d1c8", height=420)
         self.canvas.pack(fill="both", expand=True)
         self.canvas.bind("<Configure>", lambda event: self.draw())
         output_frame = ttk.Frame(right)
         output_frame.pack(fill="x", pady=(12, 0))
-        self.output = tk.Text(output_frame, height=9, wrap="word", font=("Consolas", 10),
+        self.output = tk.Text(output_frame, height=7, wrap="word", font=("Consolas", 10),
                               bg="#fffefa", fg=INK, relief="solid", borderwidth=1, padx=12, pady=10)
         scrollbar = ttk.Scrollbar(output_frame, command=self.output.yview)
         self.output.configure(yscrollcommand=scrollbar.set)
@@ -281,7 +282,7 @@ class EmergencyApp:
         min_x, max_x = min(x for x, y in raw.values()), max(x for x, y in raw.values())
         min_y, max_y = min(y for x, y in raw.values()), max(y for x, y in raw.values())
         width, height = max(200, canvas.winfo_width()), max(200, canvas.winfo_height())
-        positions = {vertex: (65 + (x - min_x) / (max_x - min_x or 1) * (width - 130),
+        positions = {vertex: (90 + (x - min_x) / (max_x - min_x or 1) * (width - 180),
                               38 + (y - min_y) / (max_y - min_y or 1) * (height - 92))
                      for vertex, (x, y) in raw.items()}
         for origin, target, weight in get_edge_list(graph):
@@ -319,3 +320,4 @@ def launch(path=DEFAULT_CITY):
 
 if __name__ == "__main__":
     launch()
+
