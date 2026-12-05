@@ -322,5 +322,3 @@ def launch(path=DEFAULT_CITY):
 
 if __name__ == "__main__":
     launch()
-
-

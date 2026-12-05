@@ -86,4 +86,3 @@ def test_asignacion_sin_incidentes_y_red_desconectada(tmp_path):
     assert problem.solve().feasible and problem.solve().total_cost == 0
     city.data["infraestructura"]["aristas"] = []
     assert kruskal(infrastructure_graph(city)).components == 6
-

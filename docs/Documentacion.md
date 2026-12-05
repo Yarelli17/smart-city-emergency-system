@@ -1,9 +1,9 @@
 # Sistema Inteligente de Movilidad y Atención de Emergencias Urbanas
 
-**Integrantes:** Braulio Alcantara Romo y Karol Yarelli Bernal Esquivel  
-**Materia:** Estructuras Computacionales Avanzadas  
-**Semestre:** tercero  
-**Fecha de entrega:** 6 de diciembre de 2026  
+**Integrantes:** Braulio Alcantara Romo y Karol Yarelli Bernal Esquivel
+**Materia:** Estructuras Computacionales Avanzadas
+**Semestre:** tercero
+**Fecha de entrega:** 6 de diciembre de 2026
 **Avance documentado:** parte de Braulio sobre desarrollo-braulio
 
 ## Problema y objetivos

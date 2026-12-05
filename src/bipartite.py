@@ -40,4 +40,3 @@ def two_color(graph):
                 elif colors[neighbor] == colors[vertex]:
                     return BipartiteResult(False, colors, (vertex, neighbor))
     return BipartiteResult(True, colors)
-

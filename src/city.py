@@ -162,4 +162,3 @@ def analyze_city(city):
         "pares": [{"incidente": left[i], "recurso": right[j], "distancia_km": problem.costs[i][j],
                    "ruta": problem.routes[right[j]].path_to(left[i])} for i, j in assignment.pairs]}
     return report
-
