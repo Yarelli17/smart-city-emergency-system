@@ -77,9 +77,8 @@ class Graph:
         with open(ruta_archivo, "r", encoding="utf-8") as archivo:
             datos = json.load(archivo)
 
-        # Por ahora asumimos grafo no dirigido y ponderado; se puede ajustar
-        # si el JSON trae esos datos explicitos.
-        grafo = cls(dirigido=False, ponderado=True)
+        # Sin banderas explícitas se conserva el modelo original de la ciudad.
+        grafo = cls(dirigido=datos.get("dirigido", False), ponderado=datos.get("ponderado", True))
 
         for v in datos["vertices"]:
             grafo.add_vertex(v["id"], nombre=v.get("nombre"), tipo=v.get("tipo"))

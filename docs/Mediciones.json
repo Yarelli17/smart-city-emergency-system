@@ -1,0 +1,134 @@
+{
+  "python": "3.14.7",
+  "plataforma": "Windows-11-10.0.26200-SP0",
+  "repeticiones": 5,
+  "estadistico": "mediana",
+  "mediciones": [
+    {
+      "algoritmo": "Dijkstra",
+      "vertices": 50,
+      "aristas": 96,
+      "mediana_ms": 0.1722
+    },
+    {
+      "algoritmo": "Bellman-Ford",
+      "vertices": 50,
+      "aristas": 96,
+      "mediana_ms": 0.3428
+    },
+    {
+      "algoritmo": "Kruskal",
+      "vertices": 50,
+      "aristas": 96,
+      "mediana_ms": 0.1027
+    },
+    {
+      "algoritmo": "Prim",
+      "vertices": 50,
+      "aristas": 96,
+      "mediana_ms": 0.0977
+    },
+    {
+      "algoritmo": "Bipartito",
+      "vertices": 50,
+      "aristas": 96,
+      "mediana_ms": 0.1457
+    },
+    {
+      "algoritmo": "Dijkstra",
+      "vertices": 200,
+      "aristas": 396,
+      "mediana_ms": 0.2507
+    },
+    {
+      "algoritmo": "Bellman-Ford",
+      "vertices": 200,
+      "aristas": 396,
+      "mediana_ms": 0.434
+    },
+    {
+      "algoritmo": "Kruskal",
+      "vertices": 200,
+      "aristas": 396,
+      "mediana_ms": 0.3795
+    },
+    {
+      "algoritmo": "Prim",
+      "vertices": 200,
+      "aristas": 396,
+      "mediana_ms": 0.3963
+    },
+    {
+      "algoritmo": "Bipartito",
+      "vertices": 200,
+      "aristas": 396,
+      "mediana_ms": 0.2859
+    },
+    {
+      "algoritmo": "Dijkstra",
+      "vertices": 800,
+      "aristas": 1596,
+      "mediana_ms": 1.0661
+    },
+    {
+      "algoritmo": "Bellman-Ford",
+      "vertices": 800,
+      "aristas": 1596,
+      "mediana_ms": 1.8201
+    },
+    {
+      "algoritmo": "Kruskal",
+      "vertices": 800,
+      "aristas": 1596,
+      "mediana_ms": 1.6167
+    },
+    {
+      "algoritmo": "Prim",
+      "vertices": 800,
+      "aristas": 1596,
+      "mediana_ms": 1.7108
+    },
+    {
+      "algoritmo": "Bipartito",
+      "vertices": 800,
+      "aristas": 1596,
+      "mediana_ms": 1.1589
+    },
+    {
+      "algoritmo": "Húngaro",
+      "filas": 10,
+      "columnas": 10,
+      "mediana_ms": 0.0866
+    },
+    {
+      "algoritmo": "Húngaro",
+      "filas": 30,
+      "columnas": 30,
+      "mediana_ms": 0.624
+    },
+    {
+      "algoritmo": "Húngaro",
+      "filas": 60,
+      "columnas": 60,
+      "mediana_ms": 2.5028
+    },
+    {
+      "algoritmo": "Hall",
+      "incidentes": 4,
+      "recursos": 4,
+      "mediana_ms": 0.0202
+    },
+    {
+      "algoritmo": "Hall",
+      "incidentes": 8,
+      "recursos": 8,
+      "mediana_ms": 0.2692
+    },
+    {
+      "algoritmo": "Hall",
+      "incidentes": 12,
+      "recursos": 12,
+      "mediana_ms": 9.7274
+    }
+  ]
+}
