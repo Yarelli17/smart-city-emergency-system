@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "descripcion": "Costos dirigidos de traslado con un descuento; no son distancias físicas.",
+    "unidad_peso": "unidades de costo"
+  },
+  "dirigido": true,
+  "vertices": [
+    {
+      "id": "E1"
+    },
+    {
+      "id": "C1"
+    },
+    {
+      "id": "Z1"
+    },
+    {
+      "id": "H1"
+    }
+  ],
+  "aristas": [
+    {
+      "origen": "E1",
+      "destino": "C1",
+      "peso": 4
+    },
+    {
+      "origen": "E1",
+      "destino": "Z1",
+      "peso": 5
+    },
+    {
+      "origen": "C1",
+      "destino": "Z1",
+      "peso": -2
+    },
+    {
+      "origen": "Z1",
+      "destino": "H1",
+      "peso": 3
+    }
+  ]
+}
