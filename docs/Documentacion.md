@@ -27,9 +27,8 @@ Hall, pareo perfecto, húngaro, la interfaz y su parte del flujo integral.
 En esta rama no están implementadas las tareas pendientes de Karol: componentes
 conexas y SCC, verificación de árbol, pareo máximo por caminos incrementables y
 menú de consola. El estado completo se encuentra en Pendientes_Karol.docx.
-El documento final del equipo deberá incorporar sus resultados después de la
-integración. La revisión, la defensa y la publicación de la versión final siguen
-siendo actividades compartidas o de cierre; no se dan por realizadas aquí.
+Después de integrar esas tareas faltan la revisión conjunta, el ensayo de defensa
+y la publicación de la versión final.
 
 ## Modelado y elección de estructuras
 
@@ -48,7 +47,6 @@ Karol conserva la revisión de estas representaciones para casos especiales.
 
 La infraestructura usa un grafo distinto con las seis instalaciones y nueve
 enlaces candidatos. Conectar todos sus vértices es un problema de MST.
-No se está resolviendo un árbol de Steiner ni usando kilómetros como dinero.
 
 Para asignación se construye un grafo bipartito: incidentes de un lado y recursos
 disponibles del otro. Solo existe una arista cuando el servicio es compatible,
@@ -64,8 +62,7 @@ Las coordenadas agregadas solo sirven para dibujar. Datos.md describe las unidad
 las restricciones y el escenario de costos dirigidos.
 
 Cada recurso cubre un incidente por turno. La versión actual admite capacidad
-cero o uno; una capacidad mayor debe representarse con unidades separadas y no
-se acepta silenciosamente como si fuera un solo cupo.
+cero o uno; una capacidad mayor se representa con unidades separadas.
 No se calculan tiempos de llegada porque no se modelan velocidades.
 
 ## Algoritmos de Braulio
@@ -89,8 +86,8 @@ Ambos reciben un grafo no dirigido y devuelven aristas, costo total y número de
 componentes. Kruskal ordena las conexiones por costo y acepta una arista si
 union find indica que no forma ciclo. Prim amplía la red desde un vértice
 tomando la conexión más barata hacia uno todavía no visitado.
-Si no existe un árbol que conecte todo, se informa un bosque; no se oculta la
-falta de conexión. Las aristas negativas sí son válidas para este problema.
+Si el grafo está desconectado, se devuelve un bosque y su número de componentes.
+Las aristas negativas sí son válidas para este problema.
 
 ### Grafo bipartito
 two_color recorre todas las componentes con BFS y asigna colores opuestos a
@@ -105,7 +102,7 @@ vecinos N(S). Si hay menos vecinos que incidentes, devuelve ese subconjunto
 como testigo de falta de cobertura. Si no falla ningún subconjunto, existe una
 asignación que satura el lado de los incidentes.
 Es una implementación explícita del teorema para pocos incidentes y tiene
-crecimiento exponencial. No sustituye la implementación de pareo máximo de Karol.
+crecimiento exponencial.
 
 ### Pareo perfecto y método húngaro
 perfect_matching exige dos particiones del mismo tamaño y una asignación que
@@ -116,7 +113,7 @@ hungarian recibe una matriz rectangular de costos. Los incidentes son filas
 y los recursos columnas; infinito prohíbe una asignación. Se incorporan filas
 ajustando potenciales y reconstruyendo un camino alternante de columnas.
 Devuelve pares fila columna y costo total. Si no puede cubrir todas las filas,
-devuelve feasible=false, sin presentar una asignación parcial como completa.
+devuelve feasible=false.
 Una asignación de costo mínimo no es lo mismo que un pareo máximo o maximal.
 
 ## Flujo y demostración
@@ -129,9 +126,8 @@ Una asignación de costo mínimo no es lo mismo que un pareo máximo o maximal.
 6. El húngaro asigna recursos distintos con la menor suma de kilómetros.
 7. La interfaz dibuja las rutas elegidas y explica cuándo no existe solución.
 
-La entrada src.main imprime el flujo en JSON. No es el menú interactivo T13;
-ese módulo queda para Karol. Los análisis de componentes y árbol se incorporarán
-cuando estén sus funciones. No se presentan resultados inventados para ellos.
+src.main imprime el flujo en JSON. El menú de consola y los análisis de
+componentes y árbol se integrarán con las tareas pendientes de Karol.
 
 ## Pruebas y resultados
 
@@ -156,12 +152,10 @@ Z3 con 1.5 km, BRI3 a Z4 con 2.6 km y BRI4 a Z5 con 4.8 km.
 Además se contrastan Dijkstra y Bellman-Ford contra Floyd en grafos pequeños,
 Kruskal y Prim contra enumeración de árboles y el húngaro contra permutaciones.
 Hall se verifica en las 512 relaciones posibles de tres incidentes y tres
-recursos. Son oráculos de prueba; Floyd no se presenta como módulo del proyecto.
+recursos. Estas comparaciones se usan como referencia en las pruebas.
 
-Las pruebas de Tk ejecutan los callbacks de los ocho algoritmos, el cambio de
-calle y errores legibles. La interfaz también se abrió y se observó el trazado
-de una ruta. Estas verificaciones no reemplazan la demostración de todo el
-equipo después de integrar las tareas pendientes.
+Las pruebas de la interfaz ejecutan los ocho algoritmos, el cambio de calle y
+los casos de error. También se revisó el trazado de rutas en la ventana.
 
 ## Complejidad y mediciones
 
@@ -181,7 +175,7 @@ La mejora inmediata del escenario es contar con un segundo recurso de inundació
 BRI4 es un punto de dependencia para Z5. Para una aplicación real habría que
 incorporar tránsito, velocidades, turnos, prioridades y calles de un sentido.
 También convendría reemplazar la enumeración de Hall por un enfoque de pareo
-para atender muchas zonas. Estas mejoras no se presentan como implementadas.
+para atender muchas zonas.
 
 ## Conclusiones del avance
 

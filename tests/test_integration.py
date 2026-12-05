@@ -18,7 +18,6 @@ def test_flujo_ciudad_y_asignacion():
     assert assigned["cubre_incidentes"] and len(assigned["pares"]) == 5
     assert len({pair["recurso"] for pair in assigned["pares"]}) == 5
     assert assigned["distancia_total_km"] == pytest.approx(2.9 + 2.7 + 1.5 + 2.6 + 4.8)
-    assert report["pendiente_karol"]
 
 
 def test_restricciones_de_servicio_disponibilidad_y_distancia():

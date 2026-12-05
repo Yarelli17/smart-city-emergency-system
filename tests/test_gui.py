@@ -1,4 +1,3 @@
-"""Verifica callbacks de Tk sin sustituir la revisión visual."""
 import tkinter as tk
 import pytest
 from src.gui import EmergencyApp

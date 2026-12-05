@@ -1,4 +1,4 @@
-"""Entrada de demostración; el menú interactivo de consola queda para Karol."""
+"""Análisis de la ciudad desde la terminal."""
 import argparse
 import json
 from src.city import DEFAULT_CITY, load_city, analyze_city

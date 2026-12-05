@@ -1,4 +1,3 @@
-"""Carga de escenarios y conexión entre rutas, infraestructura y recursos."""
 from copy import deepcopy
 from dataclasses import dataclass
 import json
@@ -20,7 +19,7 @@ class City:
     graph: Graph
 
     def change_street(self, origin, target, weight=None):
-        """weight=None cierra la calle. No modifica el archivo del equipo."""
+        """Cierra la calle si weight es None; de otro modo, actualiza su peso."""
         if target not in dict(self.graph.get_neighbors(origin)):
             raise ValueError("No existe esa calle en el escenario actual.")
         if weight is not None and (not isinstance(weight, (int, float)) or not isfinite(weight) or weight < 0):
@@ -128,15 +127,13 @@ def dispatch_problem(city):
 
 
 def analyze_city(city):
-    """Parte compartida de T14. Los módulos pendientes se indican sin simularlos."""
+    """Reúne los resultados de rutas, infraestructura y asignación."""
     graph = city.graph
     starts = [v for v, info in graph.vertices.items() if info.get("tipo") == "estacion"]
     source = starts[0] if starts else next(iter(graph.vertices), None)
     report = {"vertices": graph.num_vertices(), "calles": graph.num_edges(),
               "origen_recorrido": source,
-              "alcanzables": bfs(graph, source)[0] if source is not None else [],
-              "pendiente_karol": ["componentes conexas y SCC", "verificación de árbol",
-                                  "pareo máximo por caminos incrementables", "menú de consola"]}
+              "alcanzables": bfs(graph, source)[0] if source is not None else []}
     if any(w < 0 for adjacent in graph.adyacencia.values() for _, w in adjacent):
         result = bellman_ford(graph, source) if source is not None else None
         report["costos"] = {v: cost if isfinite(cost) else None for v, cost in result.distances.items()} if result else {}

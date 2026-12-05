@@ -95,11 +95,7 @@ def _partitions(graph, left, right):
 
 
 def hall_condition(graph, left, right):
-    """Comprueba |N(S)| >= |S| y devuelve un subconjunto testigo si falla.
-
-    Se enumeran subconjuntos: es apropiado para las cinco zonas del proyecto.
-    No sustituye la tarea de pareo máximo por caminos incrementables.
-    """
+    """Comprueba Hall por subconjuntos y devuelve un testigo si falla."""
     left, right, neighbors = _partitions(graph, left, right)
     for size in range(1, len(left) + 1):
         for subset in combinations(left, size):

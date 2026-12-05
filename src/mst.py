@@ -1,4 +1,4 @@
-"""Árboles y bosques de expansión mínima, sin librerías de grafos."""
+"""Árboles y bosques de expansión mínima."""
 from dataclasses import dataclass
 from heapq import heappop, heappush
 from itertools import count

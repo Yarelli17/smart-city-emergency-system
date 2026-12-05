@@ -15,8 +15,7 @@ posible ampliación y no cambia el sentido de una calle en este escenario.
 La red de infraestructura conecta directamente las seis instalaciones mediante
 nueve enlaces candidatos. Sus pesos son unidades de costo de instalación
 simuladas. Kruskal y Prim minimizan ese costo, no las distancias de las calles.
-Así no se confunde un MST de todas las calles con un árbol de Steiner que
-conecte únicamente algunas ubicaciones.
+El MST conecta las seis instalaciones de esta red.
 
 Los siete recursos atienden como máximo un incidente a la vez. capacidad indica
 cupos simultáneos; en estos datos todos tienen uno. servicios limita los tipos

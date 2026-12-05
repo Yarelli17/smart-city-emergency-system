@@ -1,7 +1,7 @@
 # Guía para ensayar la defensa
 
-El ensayo es individual y sin notas. Esta guía sirve para prepararse; no cuenta
-como haber hecho la defensa ni reemplaza que ambos estudien todos los módulos.
+Para el ensayo, cada integrante debe explicar el sistema sin notas y ejecutar
+los ejemplos de esta guía.
 
 ## Recorrido de demostración
 1. Abrir Iniciar.cmd y explicar qué representan vértices, aristas y pesos.

@@ -1,4 +1,3 @@
-"""Interfaz de escritorio para consultar rutas, redes y asignaciones."""
 import math
 import tkinter as tk
 from tkinter import filedialog, ttk
@@ -70,7 +69,7 @@ class EmergencyApp:
         ttk.Button(actions, text="Actualizar", command=lambda: self.edit_street(False)).pack(side="left", expand=True, fill="x", padx=(0, 5))
         ttk.Button(actions, text="Cerrar calle", command=lambda: self.edit_street(True)).pack(side="left", expand=True, fill="x")
         ttk.Button(controls, text="Restaurar escenario", command=self.reload).pack(fill="x", pady=(8, 12))
-        ttk.Label(controls, text="Los cambios solo afectan esta sesión.\nEl archivo original se conserva.",
+        ttk.Label(controls, text="Los cambios se aplican solo a esta sesión.",
                   foreground="#6b7165", wraplength=275).pack(anchor="w")
         right = ttk.Frame(main)
         right.pack(side="left", fill="both", expand=True)
@@ -90,7 +89,6 @@ class EmergencyApp:
         scrollbar.pack(side="right", fill="y")
         self.output.pack(fill="x", expand=True)
         self._refresh_choices()
-        self.write("Elige un algoritmo y pulsa Calcular.\nLas calles muestran distancias en kilómetros.\nPara probar Bellman-Ford con descuentos, carga costos_dirigidos.json.")
 
     @staticmethod
     def _combo(parent, label, variable, values):
@@ -163,11 +161,10 @@ class EmergencyApp:
         if algorithm == "Bipartito":
             result = two_color(problem.graph)
             self.write(f"Grafo bipartito: {'sí' if result.is_bipartite else 'no'}\n"
-                       + f"Incidentes: {', '.join(left) or 'ninguno'}\nRecursos: {', '.join(right) or 'ninguno'}\n"
-                       + "Las conexiones indican compatibilidad de servicio y una ruta disponible.")
+                       + f"Incidentes: {', '.join(left) or 'ninguno'}\nRecursos: {', '.join(right) or 'ninguno'}")
         elif algorithm == "Hall":
             result = hall_condition(problem.graph, left, right)
-            text = "Se cumple Hall: hay recursos distintos para cubrir todos los incidentes."
+            text = "Hall: se pueden cubrir todos los incidentes."
             if not result.holds:
                 text = (f"No se cumple Hall.\nIncidentes: {', '.join(sorted(result.subset))}\n"
                         f"Recursos que pueden atenderlos: {', '.join(sorted(result.neighbors)) or 'ninguno'}\n"
@@ -177,17 +174,15 @@ class EmergencyApp:
             result = perfect_matching(problem.graph, left, right)
             self._set_view(problem.graph, result.pairs, layout)
             if result.feasible:
-                self.write("Pareo perfecto: todos los incidentes y todos los recursos están cubiertos.\n"
+                self.write("Pareo perfecto: ambos grupos están cubiertos.\n"
                            + "\n".join(f"{i} — {r}" for i, r in result.pairs))
             else:
-                self.write("No hay pareo perfecto que cubra ambos lados.\n"
-                           + f"Hay {len(left)} incidentes y {len(right)} recursos.\n"
-                           + "Cubrir todos los incidentes puede ser posible aunque sobren recursos.")
+                self.write("No hay pareo perfecto.\n"
+                           + f"Incidentes: {len(left)} · Recursos: {len(right)}")
         elif algorithm == "Asignación":
             result = problem.solve()
             if not result.feasible:
-                self.write("No es posible cubrir todos los incidentes con recursos distintos.\n"
-                           + "Consulta Hall para identificar qué incidentes carecen de recursos compatibles.")
+                self.write("No es posible cubrir todos los incidentes con recursos distintos.")
                 return
             edges, lines = [], []
             for i, j in result.pairs:
@@ -197,7 +192,7 @@ class EmergencyApp:
                 lines.append(f"{resource} → {incident}: {problem.costs[i][j]:g} km\n  {' → '.join(route)}")
             self._set_view(self.city.graph, edges)
             self.write("Asignación de menor distancia\n" + "\n".join(lines)
-                       + f"\nTotal: {result.total_cost:g} km. Cada recurso atiende un solo incidente.")
+                       + f"\nTotal: {result.total_cost:g} km.")
         else:
             raise ValueError("Selecciona un algoritmo de la lista.")
 
@@ -231,7 +226,7 @@ class EmergencyApp:
                                     None if close else float(self.new_weight.get()))
             self._refresh_summary()
             self._set_view(self.city.graph)
-            self.write("Calle cerrada en esta sesión." if close else "Distancia actualizada. Vuelve a calcular para comparar la ruta.")
+            self.write("Calle cerrada." if close else "Distancia actualizada.")
         except (ValueError, KeyError, TypeError) as error:
             self._error(error)
 
@@ -244,7 +239,7 @@ class EmergencyApp:
             self.city = city
             self._refresh_choices()
             self._set_view(city.graph)
-            self.write("Escenario restaurado desde el archivo.")
+            self.write("Escenario restaurado.")
         except (ValueError, OSError, KeyError, TypeError) as error:
             self._error(error)
 
@@ -258,7 +253,7 @@ class EmergencyApp:
             self.city, self.path = city, Path(path)
             self._refresh_choices()
             self._set_view(city.graph)
-            self.write("Escenario cargado. Selecciona un algoritmo.")
+            self.write("Escenario cargado.")
         except (ValueError, OSError, KeyError, TypeError) as error:
             self._error(error)
 
