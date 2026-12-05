@@ -293,7 +293,7 @@ class EmergencyApp:
             canvas.create_line(x1, y1, x2, y2, fill=color, width=4 if active else 1.3,
                                arrow=tk.LAST if graph.dirigido else tk.NONE)
             if self.layout is None:
-                middle_x, middle_y = (x1+x2)/2 + 9, (y1+y2)/2 - 8
+                middle_x, middle_y = ((x1+x2)/2 + 30, (y1+y2)/2) if abs(x1-x2) < 1 else ((x1+x2)/2 + 9, (y1+y2)/2 - 10)
                 label = canvas.create_text(middle_x, middle_y, text=f"{weight:g}", fill="#596150", font=("Segoe UI", 9))
                 box = canvas.bbox(label)
                 background = canvas.create_rectangle(box, fill="#fffefa", outline="")
@@ -305,7 +305,9 @@ class EmergencyApp:
             canvas.create_text(x, y, text=vertex, fill="white", font=("Segoe UI", 10, "bold"))
             name = info.get("nombre")
             if name and name != vertex:
-                canvas.create_text(x, y+30, text=name, width=138, fill=INK, font=("Segoe UI", 9))
+                label = canvas.create_text(x, y+30, text=name, width=138, fill=INK, font=("Segoe UI", 9))
+                background = canvas.create_rectangle(canvas.bbox(label), fill="#fffefa", outline="")
+                canvas.tag_lower(background, label)
 
 
 def launch(path=DEFAULT_CITY):
@@ -320,4 +322,5 @@ def launch(path=DEFAULT_CITY):
 
 if __name__ == "__main__":
     launch()
+
 
