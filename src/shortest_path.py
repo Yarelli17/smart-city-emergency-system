@@ -52,3 +52,28 @@ def dijkstra(graph, source):
                 previous[neighbor] = vertex
                 heappush(heap, (candidate, next(order), neighbor))
     return ShortestPathResult(source, distances, previous)
+
+class NegativeCycleError(ValueError):
+    """Un ciclo negativo alcanzable impide definir un costo mínimo."""
+
+
+def bellman_ford(graph, source):
+    """Relaja todas las aristas y detecta ciclos negativos alcanzables."""
+    _validate(graph, source)
+    distances = dict.fromkeys(graph.vertices, inf)
+    previous = {}
+    distances[source] = 0
+    edges = [(u, v, w) for u, neighbors in graph.adyacencia.items() for v, w in neighbors]
+    for _ in range(len(graph.vertices) - 1):
+        changed = False
+        for origin, target, weight in edges:
+            if distances[origin] != inf and distances[origin] + weight < distances[target]:
+                distances[target] = distances[origin] + weight
+                previous[target] = origin
+                changed = True
+        if not changed:
+            break
+    for origin, target, weight in edges:
+        if distances[origin] != inf and distances[origin] + weight < distances[target]:
+            raise NegativeCycleError(f"Hay un ciclo negativo alcanzable desde {source}.")
+    return ShortestPathResult(source, distances, previous)

@@ -46,3 +46,46 @@ def test_dijkstra_rechaza_negativos_y_origen_inexistente():
 def test_dijkstra_pesos_invalidos(weight):
     with pytest.raises(ValueError, match="finitos"):
         dijkstra(make_graph([("A", "B", weight)]), "A")
+
+from src.shortest_path import bellman_ford, NegativeCycleError
+
+
+def test_bellman_ford_costos_negativos_sin_ciclo():
+    graph = Graph.from_json("data/costos_dirigidos.json")
+    assert graph.dirigido
+    result = bellman_ford(graph, "E1")
+    assert result.distances["H1"] == 5
+    assert result.path_to("H1") == ["E1", "C1", "Z1", "H1"]
+    with pytest.raises(ValueError):
+        dijkstra(graph, "E1")
+
+
+def test_bellman_ford_detecta_ciclo_negativo_alcanzable():
+    graph = make_graph([("A", "B", 1), ("B", "C", -3), ("C", "B", 1)], directed=True)
+    with pytest.raises(NegativeCycleError):
+        bellman_ford(graph, "A")
+
+
+def test_bellman_ford_no_confunde_ciclo_inalcanzable():
+    graph = make_graph([("C", "D", -2), ("D", "C", 1)], directed=True)
+    result = bellman_ford(graph, "A")
+    assert result.path_to("D") == []
+    assert result.path_to("A") == ["A"]
+
+
+def test_bellman_ford_ciudad_coincide_con_dijkstra():
+    graph = Graph.from_json("data/ciudad.json")
+    assert bellman_ford(graph, "E1").distances == dijkstra(graph, "E1").distances
+
+
+def test_bellman_ford_caso_unico_y_arista_negativa_no_dirigida():
+    assert bellman_ford(make_graph(vertices=("A",)), "A").distances == {"A": 0}
+    with pytest.raises(NegativeCycleError):
+        bellman_ford(make_graph([("A", "B", -1)]), "A")
+
+
+def test_bellman_ford_origen_invalido_y_peso_infinito():
+    with pytest.raises(ValueError):
+        bellman_ford(make_graph(), "X")
+    with pytest.raises(ValueError):
+        bellman_ford(make_graph([("A", "B", math.inf)]), "A")
