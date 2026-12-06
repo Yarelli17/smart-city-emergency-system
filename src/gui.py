@@ -8,6 +8,9 @@ from src.shortest_path import dijkstra, bellman_ford
 from src.mst import kruskal, prim
 from src.bipartite import two_color
 from src.assignment import hall_condition, perfect_matching
+from src.connectivity import connected_components, strongly_connected_components
+from src.tree import is_tree
+from src.matching import maximum_matching, greedy_maximal_matching
 
 PAPER = "#f3f1eb"
 INK = "#30372f"
@@ -51,7 +54,8 @@ class EmergencyApp:
         ttk.Label(controls, text="Consulta", font=("Segoe UI", 13, "bold")).pack(anchor="w", pady=(0, 12))
         self.algorithm = tk.StringVar(value="Dijkstra")
         self._combo(controls, "Algoritmo", self.algorithm,
-                    ["Dijkstra", "Bellman-Ford", "Kruskal", "Prim", "Bipartito", "Hall", "Pareo perfecto", "Asignación"])
+                    ["Dijkstra", "Bellman-Ford", "Kruskal", "Prim", "Componentes", "Árbol",
+                     "Bipartito", "Hall", "Pareo perfecto", "Pareo máximo", "Asignación"])
         self.origin = tk.StringVar()
         self.target = tk.StringVar()
         self.origin_box = self._combo(controls, "Origen", self.origin, [])
@@ -144,10 +148,31 @@ class EmergencyApp:
                 status = "Red conectada" if result.connected else f"Red sin conexión completa: {result.components} componentes"
                 unit = self.city.data["infraestructura"].get("unidad_peso", "unidades de costo")
                 self.write(f"{algorithm} · {status}\n" + "\n".join(lines) + f"\nCosto total: {result.total_cost:g} {unit}")
+            elif algorithm in ("Componentes", "Árbol"):
+                self._connectivity_algorithm(algorithm)
             else:
                 self._resource_algorithm(algorithm)
         except (ValueError, KeyError, TypeError, OSError) as error:
             self._error(error)
+
+    def _connectivity_algorithm(self, algorithm):
+        graph = self.city.graph
+        self._set_view(graph)
+        if algorithm == "Componentes":
+            if graph.dirigido:
+                sccs = strongly_connected_components(graph)
+                self.write(f"Componentes fuertemente conexas ({len(sccs)}):\n"
+                           + "\n".join(f"  {sorted(c)}" for c in sccs))
+            else:
+                componentes = connected_components(graph)
+                self.write(f"Componentes conexas ({len(componentes)}):\n"
+                           + "\n".join(f"  {sorted(c)}" for c in componentes))
+        else:  # "Árbol"
+            if graph.dirigido:
+                raise ValueError("Verificar árbol solo aplica a redes no dirigidas.")
+            resultado = is_tree(graph)
+            texto = "Es un árbol" if resultado else "No es un árbol"
+            self.write(f"{texto} (V={graph.num_vertices()}, E={graph.num_edges()}).")
 
     def _resource_algorithm(self, algorithm):
         problem = dispatch_problem(self.city)
@@ -179,6 +204,17 @@ class EmergencyApp:
             else:
                 self.write("No hay pareo perfecto.\n"
                            + f"Incidentes: {len(left)} · Recursos: {len(right)}")
+        elif algorithm == "Pareo máximo":
+            maximal = greedy_maximal_matching(problem.graph, left, right)
+            maximo = maximum_matching(problem.graph, left, right)
+            self._set_view(problem.graph, maximo.pairs, layout)
+            lines = [f"Pareo maximal (sin reasignar): {maximal.cardinality}",
+                     f"Pareo máximo (caminos incrementables): {maximo.cardinality}"]
+            if maximo.example_path:
+                lines.append("Ejemplo de camino incrementable: " + " → ".join(maximo.example_path))
+            lines.append("Sin saturar — incidentes: " + (", ".join(sorted(maximo.unsaturated_left)) or "ninguno")
+                         + "; recursos: " + (", ".join(sorted(maximo.unsaturated_right)) or "ninguno"))
+            self.write("\n".join(lines))
         elif algorithm == "Asignación":
             result = problem.solve()
             if not result.feasible:

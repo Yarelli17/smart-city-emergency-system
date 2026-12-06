@@ -16,13 +16,14 @@ def app():
     root.destroy()
 
 
-@pytest.mark.parametrize("algorithm", ["Dijkstra", "Bellman-Ford", "Kruskal", "Prim", "Bipartito", "Hall", "Pareo perfecto", "Asignación"])
+@pytest.mark.parametrize("algorithm", ["Dijkstra", "Bellman-Ford", "Kruskal", "Prim", "Componentes", "Árbol",
+                                        "Bipartito", "Hall", "Pareo perfecto", "Pareo máximo", "Asignación"])
 def test_gui_algoritmos_sin_error(app, algorithm):
     app.algorithm.set(algorithm)
     app.run_algorithm()
     assert app.last_error is None
     assert app.output.get("1.0", "end").strip()
-    if algorithm in {"Dijkstra", "Bellman-Ford", "Kruskal", "Prim", "Asignación"}:
+    if algorithm in {"Dijkstra", "Bellman-Ford", "Kruskal", "Prim", "Pareo máximo", "Asignación"}:
         assert app.highlighted
 
 

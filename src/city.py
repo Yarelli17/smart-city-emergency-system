@@ -9,6 +9,9 @@ from src.shortest_path import dijkstra, bellman_ford
 from src.mst import kruskal, prim
 from src.bipartite import two_color
 from src.assignment import hall_condition, perfect_matching, hungarian
+from src.connectivity import connected_components, strongly_connected_components
+from src.tree import is_tree
+from src.matching import maximum_matching
 
 DEFAULT_CITY = Path(__file__).resolve().parents[1] / "data" / "ciudad.json"
 
@@ -134,6 +137,11 @@ def analyze_city(city):
     report = {"vertices": graph.num_vertices(), "calles": graph.num_edges(),
               "origen_recorrido": source,
               "alcanzables": bfs(graph, source)[0] if source is not None else []}
+    if graph.dirigido:
+        report["componentes_fuertes"] = [sorted(c) for c in strongly_connected_components(graph)]
+    else:
+        report["componentes_conexas"] = [sorted(c) for c in connected_components(graph)]
+        report["es_arbol"] = is_tree(graph)
     if any(w < 0 for adjacent in graph.adyacencia.values() for _, w in adjacent):
         result = bellman_ford(graph, source) if source is not None else None
         report["costos"] = {v: cost if isfinite(cost) else None for v, cost in result.distances.items()} if result else {}
@@ -154,6 +162,12 @@ def analyze_city(city):
     report["hall"] = {"cumple": hall.holds, "incidentes_testigo": sorted(hall.subset),
                       "recursos_vecinos": sorted(hall.neighbors)}
     report["pareo_perfecto"] = perfect.feasible
+    maximo = maximum_matching(problem.graph, left, right)
+    report["pareo_maximo"] = {
+        "cardinalidad": maximo.cardinality,
+        "incidentes_sin_cubrir": sorted(maximo.unsaturated_left),
+        "recursos_sin_usar": sorted(maximo.unsaturated_right),
+    }
     report["asignacion"] = {
         "cubre_incidentes": assignment.feasible, "distancia_total_km": assignment.total_cost,
         "pares": [{"incidente": left[i], "recurso": right[j], "distancia_km": problem.costs[i][j],
