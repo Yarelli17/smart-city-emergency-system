@@ -20,3 +20,9 @@ Tiempo O(V + E); espacio O(V).
 Una pasada detecta lazos y aristas paralelas; otra (BFS con control de
 "padre") verifica conexión y ausencia de ciclos. E = V − 1 se revisa como
 atajo, pero nunca sustituye la verificación real de conexión/ciclos.
+
+## Pareo máximo por caminos incrementables (Kuhn)
+Tiempo O(V · E); espacio O(V).
+Por cada vértice izquierdo se busca un camino alternante con DFS; en el
+peor caso recorre todas las aristas. El pareo maximal (sin reasignar) es
+O(V + E) pero puede quedar por debajo del máximo real.
