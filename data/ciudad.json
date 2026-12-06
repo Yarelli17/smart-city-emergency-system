@@ -1,0 +1,425 @@
+{
+  "meta": {
+    "descripcion": "Red simplificada de una ciudad media para atencion de emergencias.",
+    "nota_generacion": "Datos inventados con una distribucion tipo cuadricula (5 filas x 3 columnas), inspirados de forma general en la traza de una ciudad mediana, sin corresponder a ubicaciones reales. Los pesos representan distancia aproximada en kilometros entre nodos vecinos. El campo 'doble_sentido' en cada arista queda documentado para una futura version dirigida; por ahora Graph.from_json construye el grafo como no dirigido en su totalidad. Las coordenadas son esquemáticas y no se usan para calcular distancias. La infraestructura se analiza por separado con costos simulados, no con kilómetros.",
+    "unidad_peso": "km"
+  },
+  "vertices": [
+    {
+      "id": "E1",
+      "nombre": "Estacion de Bomberos Norte",
+      "tipo": "estacion",
+      "x": 80,
+      "y": 65
+    },
+    {
+      "id": "E2",
+      "nombre": "Estacion de Bomberos Centro",
+      "tipo": "estacion",
+      "x": 80,
+      "y": 285
+    },
+    {
+      "id": "E3",
+      "nombre": "Estacion de Bomberos Sur",
+      "tipo": "estacion",
+      "x": 260,
+      "y": 505
+    },
+    {
+      "id": "H1",
+      "nombre": "Hospital General Municipal",
+      "tipo": "hospital",
+      "x": 260,
+      "y": 175
+    },
+    {
+      "id": "H2",
+      "nombre": "Hospital Infantil",
+      "tipo": "hospital",
+      "x": 260,
+      "y": 285
+    },
+    {
+      "id": "H3",
+      "nombre": "Clinica de Especialidades Sur",
+      "tipo": "hospital",
+      "x": 80,
+      "y": 505
+    },
+    {
+      "id": "Z1",
+      "nombre": "Cruce Avenida Reforma",
+      "tipo": "zona",
+      "servicio_requerido": "medico",
+      "x": 440,
+      "y": 175
+    },
+    {
+      "id": "Z2",
+      "nombre": "Colonia Jardines",
+      "tipo": "zona",
+      "servicio_requerido": "incendio",
+      "x": 440,
+      "y": 65
+    },
+    {
+      "id": "Z3",
+      "nombre": "Mercado Central",
+      "tipo": "zona",
+      "servicio_requerido": "incendio",
+      "x": 80,
+      "y": 395
+    },
+    {
+      "id": "Z4",
+      "nombre": "Zona Industrial Poniente",
+      "tipo": "zona",
+      "servicio_requerido": "materiales_peligrosos",
+      "x": 440,
+      "y": 395
+    },
+    {
+      "id": "Z5",
+      "nombre": "Puente del Rio",
+      "tipo": "zona",
+      "servicio_requerido": "inundacion",
+      "x": 440,
+      "y": 505
+    },
+    {
+      "id": "C1",
+      "nombre": "Cruce Las Torres",
+      "tipo": "cruce",
+      "x": 260,
+      "y": 65
+    },
+    {
+      "id": "C2",
+      "nombre": "Glorieta Centro",
+      "tipo": "cruce",
+      "x": 80,
+      "y": 175
+    },
+    {
+      "id": "C3",
+      "nombre": "Cruce Periferico",
+      "tipo": "cruce",
+      "x": 260,
+      "y": 395
+    },
+    {
+      "id": "C4",
+      "nombre": "Cruce Oriente",
+      "tipo": "cruce",
+      "x": 440,
+      "y": 285
+    }
+  ],
+  "aristas": [
+    {
+      "origen": "E1",
+      "destino": "C1",
+      "peso": 1.2,
+      "doble_sentido": true
+    },
+    {
+      "origen": "C1",
+      "destino": "Z2",
+      "peso": 1.5,
+      "doble_sentido": true
+    },
+    {
+      "origen": "C2",
+      "destino": "H1",
+      "peso": 1.0,
+      "doble_sentido": true
+    },
+    {
+      "origen": "H1",
+      "destino": "Z1",
+      "peso": 1.3,
+      "doble_sentido": true
+    },
+    {
+      "origen": "E2",
+      "destino": "H2",
+      "peso": 0.8,
+      "doble_sentido": true
+    },
+    {
+      "origen": "H2",
+      "destino": "C4",
+      "peso": 1.4,
+      "doble_sentido": true
+    },
+    {
+      "origen": "Z3",
+      "destino": "C3",
+      "peso": 1.1,
+      "doble_sentido": false
+    },
+    {
+      "origen": "C3",
+      "destino": "Z4",
+      "peso": 1.6,
+      "doble_sentido": true
+    },
+    {
+      "origen": "H3",
+      "destino": "E3",
+      "peso": 0.9,
+      "doble_sentido": true
+    },
+    {
+      "origen": "E3",
+      "destino": "Z5",
+      "peso": 1.7,
+      "doble_sentido": true
+    },
+    {
+      "origen": "E1",
+      "destino": "C2",
+      "peso": 1.0,
+      "doble_sentido": true
+    },
+    {
+      "origen": "C2",
+      "destino": "E2",
+      "peso": 1.2,
+      "doble_sentido": true
+    },
+    {
+      "origen": "E2",
+      "destino": "Z3",
+      "peso": 1.5,
+      "doble_sentido": true
+    },
+    {
+      "origen": "Z3",
+      "destino": "H3",
+      "peso": 1.0,
+      "doble_sentido": true
+    },
+    {
+      "origen": "C1",
+      "destino": "H1",
+      "peso": 1.1,
+      "doble_sentido": true
+    },
+    {
+      "origen": "H1",
+      "destino": "H2",
+      "peso": 0.9,
+      "doble_sentido": true
+    },
+    {
+      "origen": "H2",
+      "destino": "C3",
+      "peso": 1.3,
+      "doble_sentido": true
+    },
+    {
+      "origen": "C3",
+      "destino": "E3",
+      "peso": 1.0,
+      "doble_sentido": true
+    },
+    {
+      "origen": "Z2",
+      "destino": "Z1",
+      "peso": 1.4,
+      "doble_sentido": true
+    },
+    {
+      "origen": "Z1",
+      "destino": "C4",
+      "peso": 1.2,
+      "doble_sentido": true
+    },
+    {
+      "origen": "C4",
+      "destino": "Z4",
+      "peso": 1.3,
+      "doble_sentido": true
+    },
+    {
+      "origen": "Z4",
+      "destino": "Z5",
+      "peso": 1.5,
+      "doble_sentido": true
+    },
+    {
+      "origen": "E1",
+      "destino": "H1",
+      "peso": 1.8,
+      "doble_sentido": true
+    },
+    {
+      "origen": "H1",
+      "destino": "E2",
+      "peso": 1.6,
+      "doble_sentido": true
+    },
+    {
+      "origen": "H2",
+      "destino": "C1",
+      "peso": 2.0,
+      "doble_sentido": true
+    },
+    {
+      "origen": "C2",
+      "destino": "H2",
+      "peso": 1.7,
+      "doble_sentido": true
+    },
+    {
+      "origen": "H2",
+      "destino": "Z3",
+      "peso": 2.1,
+      "doble_sentido": true
+    },
+    {
+      "origen": "C3",
+      "destino": "Z1",
+      "peso": 2.2,
+      "doble_sentido": true
+    },
+    {
+      "origen": "E3",
+      "destino": "C4",
+      "peso": 1.9,
+      "doble_sentido": true
+    }
+  ],
+  "recursos": [
+    {
+      "id": "AMB1",
+      "tipo": "ambulancia",
+      "base": "E1",
+      "tipo_servicio": "medico",
+      "capacidad": 1,
+      "disponible": true,
+      "servicios": [
+        "medico"
+      ]
+    },
+    {
+      "id": "AMB2",
+      "tipo": "ambulancia",
+      "base": "E2",
+      "tipo_servicio": "medico",
+      "capacidad": 1,
+      "disponible": true,
+      "servicios": [
+        "medico"
+      ]
+    },
+    {
+      "id": "AMB3",
+      "tipo": "ambulancia",
+      "base": "E3",
+      "tipo_servicio": "medico",
+      "capacidad": 1,
+      "disponible": true,
+      "servicios": [
+        "medico"
+      ]
+    },
+    {
+      "id": "BRI1",
+      "tipo": "brigada",
+      "base": "E1",
+      "tipo_servicio": "incendio",
+      "capacidad": 1,
+      "disponible": true,
+      "servicios": [
+        "incendio"
+      ]
+    },
+    {
+      "id": "BRI2",
+      "tipo": "brigada",
+      "base": "E2",
+      "tipo_servicio": "incendio",
+      "capacidad": 1,
+      "disponible": true,
+      "servicios": [
+        "incendio"
+      ]
+    },
+    {
+      "id": "BRI3",
+      "tipo": "brigada",
+      "base": "E3",
+      "tipo_servicio": "materiales_peligrosos",
+      "capacidad": 1,
+      "disponible": true,
+      "servicios": [
+        "materiales_peligrosos"
+      ]
+    },
+    {
+      "id": "BRI4",
+      "tipo": "brigada",
+      "base": "E2",
+      "tipo_servicio": "inundacion",
+      "capacidad": 1,
+      "disponible": true,
+      "servicios": [
+        "inundacion"
+      ]
+    }
+  ],
+  "infraestructura": {
+    "descripcion": "Conexiones candidatas de comunicación entre las seis instalaciones, sin cruces intermedios.",
+    "unidad_peso": "unidades de costo",
+    "aristas": [
+      {
+        "origen": "E1",
+        "destino": "H1",
+        "peso": 12
+      },
+      {
+        "origen": "E1",
+        "destino": "E2",
+        "peso": 18
+      },
+      {
+        "origen": "H1",
+        "destino": "H2",
+        "peso": 9
+      },
+      {
+        "origen": "E2",
+        "destino": "H2",
+        "peso": 8
+      },
+      {
+        "origen": "E2",
+        "destino": "H3",
+        "peso": 16
+      },
+      {
+        "origen": "H2",
+        "destino": "E3",
+        "peso": 14
+      },
+      {
+        "origen": "H3",
+        "destino": "E3",
+        "peso": 7
+      },
+      {
+        "origen": "H1",
+        "destino": "E3",
+        "peso": 23
+      },
+      {
+        "origen": "E1",
+        "destino": "H3",
+        "peso": 30
+      }
+    ]
+  }
+}
