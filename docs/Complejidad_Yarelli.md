@@ -26,3 +26,8 @@ Tiempo O(V · E); espacio O(V).
 Por cada vértice izquierdo se busca un camino alternante con DFS; en el
 peor caso recorre todas las aristas. El pareo maximal (sin reasignar) es
 O(V + E) pero puede quedar por debajo del máximo real.
+
+## Menú de consola
+No agrega complejidad propia: cada opción reutiliza directamente los
+algoritmos ya documentados arriba (y los de Braulio). El costo de leer
+y validar la entrada del usuario es O(1) por línea.
