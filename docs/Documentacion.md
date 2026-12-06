@@ -4,7 +4,7 @@
 **Materia:** Estructuras Computacionales Avanzadas
 **Semestre:** tercero
 **Fecha de entrega:** 6 de diciembre de 2026
-**Avance documentado:** parte de Braulio sobre desarrollo-braulio
+**Avance documentado:** partes de Braulio y Karol integradas en desarrollo-yarelli
 
 ## Problema y objetivos
 
@@ -19,16 +19,16 @@ minimizar el costo de una asignación que cubra los incidentes.
 
 ## Organización y responsabilidades
 
-La planeación original está en Planeacion.md. Karol ya había integrado la clase
-Graph, las representaciones, BFS/DFS y los datos iniciales. Se conserva ese
-trabajo. Braulio desarrolla Dijkstra, Bellman-Ford, Kruskal, Prim, bipartito,
-Hall, pareo perfecto, húngaro, la interfaz y su parte del flujo integral.
+La planeación original está en Planeacion.md. Karol integró la clase Graph, las
+representaciones, BFS/DFS, los datos iniciales, componentes conexas y SCC,
+verificación de árbol, pareo máximo por caminos incrementables y el menú de
+consola. Braulio desarrolló Dijkstra, Bellman-Ford, Kruskal, Prim, bipartito,
+Hall, pareo perfecto, húngaro y la interfaz gráfica. Ambas partes se integraron
+en `desarrollo-yarelli`: Karol ligó sus módulos al flujo de `analyze_city` y
+agregó tres opciones a la interfaz (Componentes, Árbol, Pareo máximo).
 
-En esta rama no están implementadas las tareas pendientes de Karol: componentes
-conexas y SCC, verificación de árbol, pareo máximo por caminos incrementables y
-menú de consola. El estado completo se encuentra en Pendientes_Karol.docx.
-Después de integrar esas tareas faltan la revisión conjunta, el ensayo de defensa
-y la publicación de la versión final.
+El estado detallado del reparto se encuentra en Pendientes_Karol.docx. Falta la
+revisión conjunta, el ensayo de defensa y la fusión final a `main`.
 
 ## Modelado y elección de estructuras
 
@@ -116,6 +116,39 @@ Devuelve pares fila columna y costo total. Si no puede cubrir todas las filas,
 devuelve feasible=false.
 Una asignación de costo mínimo no es lo mismo que un pareo máximo o maximal.
 
+## Algoritmos de Karol
+
+### Componentes conexas y SCC
+connected_components recorre con BFS cada vértice no visitado del grafo no
+dirigido; cada componente incluye los vértices aislados. Para grafos dirigidos,
+strongly_connected_components usa Kosaraju: un DFS calcula el orden de
+finalización y luego se recorre el grafo reverso en ese orden.
+alcanzabilidad_fuerte_desde compara lo alcanzable desde una estación (puede
+incluir enlaces de un solo sentido) contra su componente fuertemente conexa.
+
+### Verificación de árbol
+is_tree exige un grafo no dirigido simple: primero descarta lazos y aristas
+paralelas, luego revisa E = V − 1 como atajo y por último confirma con un BFS
+(controlando el vértice padre) que es conexo y acíclico. Contar aristas solo no
+basta: un ciclo más un vértice aislado puede dar el mismo conteo que un árbol
+real sin serlo. Un grafo vacío se define como no árbol; un grafo dirigido no se
+evalúa aquí porque una arborescencia tiene otra definición.
+
+### Pareo máximo por caminos incrementables
+maximum_matching implementa Kuhn: por cada vértice izquierdo busca con DFS un
+camino alternante que termine en un vértice derecho libre, reasignando parejas
+en el camino si hace falta. greedy_maximal_matching empareja sin reasignar, para
+mostrar que un pareo maximal puede quedar por debajo del máximo real. Con los
+datos de la ciudad, el pareo máximo cubre los cinco incidentes y deja AMB2 y
+AMB3 sin usar — coincide con la cobertura de la asignación húngara de Braulio,
+aunque la cardinalidad máxima no considera el costo de las rutas.
+
+### Menú de consola
+cli.py reutiliza load_city, analyze_city y los algoritmos existentes (de ambos)
+sin duplicar lógica. Las opciones y los identificadores de vértice se validan en
+un ciclo: una entrada inválida no cierra el programa, vuelve a pedirse o se
+cancela escribiendo "menu" para regresar al menú principal.
+
 ## Flujo y demostración
 
 1. load_city carga el JSON y construye Graph.
@@ -124,16 +157,19 @@ Una asignación de costo mínimo no es lo mismo que un pareo máximo o maximal.
 4. Kruskal y Prim comparan la red de infraestructura.
 5. Se construye la relación de servicios y se verifican bipartito y Hall.
 6. El húngaro asigna recursos distintos con la menor suma de kilómetros.
-7. La interfaz dibuja las rutas elegidas y explica cuándo no existe solución.
+7. Componentes/SCC, verificación de árbol y pareo máximo se calculan sobre el
+   mismo escenario y se agregan al reporte de analyze_city.
+8. La interfaz dibuja las rutas elegidas y explica cuándo no existe solución.
 
-src.main imprime el flujo en JSON. El menú de consola y los análisis de
-componentes y árbol se integrarán con las tareas pendientes de Karol.
+src.main imprime el flujo completo en JSON. src.cli ofrece el mismo flujo como
+menú interactivo de consola, sin abrir ventana.
 
 ## Pruebas y resultados
 
-La batería actual tiene 86 pruebas aprobadas. Incluye los casos originales de
-Karol y los casos nuevos del trabajo de Braulio. Se prueban casos sencillos,
-de ciudad, límites y sin solución. Los detalles ejecutables están en tests/.
+La batería actual tiene 129 pruebas aprobadas: 86 de la base y el trabajo de
+Braulio, más 43 de los módulos de Karol (connectivity, tree, matching, cli) y
+su integración en city.py y gui.py. Se prueban casos sencillos, de ciudad,
+límites y sin solución. Los detalles ejecutables están en tests/.
 
 | Caso | Resultado esperado y verificado |
 |---|---|
@@ -145,6 +181,10 @@ de ciudad, límites y sin solución. Los detalles ejecutables están en tests/.
 | Asignación de la ciudad | Cinco incidentes cubiertos, total 14.5 km |
 | BRI4 fuera de servicio | Hall falla para Z5 y no se promete cobertura total |
 | Siete recursos y cinco incidentes | Hay cobertura, pero no pareo perfecto de ambos lados |
+| Componentes conexas de la ciudad | Una sola componente con los 15 vértices |
+| SCC con costos_dirigidos.json | Cuatro componentes de un solo vértice (es un DAG) |
+| Verificación de árbol de la ciudad | No es árbol (15 vértices, 29 calles) |
+| Pareo máximo de la ciudad | Cardinalidad 5, AMB2 y AMB3 sin usar (igual cobertura que húngaro) |
 
 La asignación calculada es AMB2 a Z1 con 2.9 km, BRI1 a Z2 con 2.7 km, BRI2 a
 Z3 con 1.5 km, BRI3 a Z4 con 2.6 km y BRI4 a Z5 con 4.8 km.
@@ -154,15 +194,17 @@ Kruskal y Prim contra enumeración de árboles y el húngaro contra permutacione
 Hall se verifica en las 512 relaciones posibles de tres incidentes y tres
 recursos. Estas comparaciones se usan como referencia en las pruebas.
 
-Las pruebas de la interfaz ejecutan los ocho algoritmos, el cambio de calle y
-los casos de error. También se revisó el trazado de rutas en la ventana.
+Las pruebas de la interfaz ejecutan los once algoritmos del selector (incluidos
+Componentes, Árbol y Pareo máximo), el cambio de calle y los casos de error.
+También se revisó el trazado de rutas en la ventana.
 
 ## Complejidad y mediciones
 
-Complejidad_Braulio.md contiene las cotas temporal y espacial, con explicaciones
-de hasta seis renglones por algoritmo. Mediciones.json guarda tiempos locales
-con distintos tamaños y scripts/benchmark.py permite repetirlos. Se distinguen
-las mediciones del peor caso teórico; Hall no se propone para una ciudad grande.
+Complejidad_Braulio.md y Complejidad_Yarelli.md contienen las cotas temporal y
+espacial de cada algoritmo, con explicaciones de hasta seis renglones. Mediciones.json
+guarda tiempos locales con distintos tamaños y scripts/benchmark.py permite
+repetirlos. Se distinguen las mediciones del peor caso teórico; Hall no se
+propone para una ciudad grande.
 
 ## Interpretación y propuestas
 
@@ -177,13 +219,21 @@ incorporar tránsito, velocidades, turnos, prioridades y calles de un sentido.
 También convendría reemplazar la enumeración de Hall por un enfoque de pareo
 para atender muchas zonas.
 
+Que el pareo máximo (Karol) y la asignación húngara (Braulio) coincidan en
+cubrir los mismos cinco incidentes, con los mismos dos recursos sobrantes,
+confirma que la restricción real en este escenario es la compatibilidad de
+servicio y no el costo: minimizar distancia no sacrifica cobertura aquí, pero
+no sería necesariamente así en una ciudad con más incidentes que recursos.
+
 ## Conclusiones del avance
 
 Los algoritmos ya se relacionan dentro de un mismo escenario y producen rutas,
-una propuesta de red y una asignación con restricciones. Los ejemplos muestran
-por qué la conectividad no garantiza cobertura de servicios y por qué un pareo
-perfecto no equivale a cubrir solo los incidentes. El cierre del sistema requiere
-integrar y probar los módulos de Karol y preparar juntos la defensa.
+una propuesta de red, un análisis de conectividad/árbol y una asignación con
+restricciones. Los ejemplos muestran por qué la conectividad no garantiza
+cobertura de servicios y por qué un pareo perfecto no equivale a cubrir solo
+los incidentes. Los módulos de ambos integrantes ya están probados e integrados
+en `desarrollo-yarelli`; el cierre del sistema requiere la revisión conjunta,
+el ensayo de defensa y la fusión final a `main`.
 
 ## Fuentes del proyecto
 
