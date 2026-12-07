@@ -243,5 +243,20 @@ el ensayo de defensa y la fusión final a `main`.
 - data/ciudad.json y data/costos_dirigidos.json, escenarios simulados del equipo.
 
 No se usaron datos geográficos externos ni bibliotecas que resolvieran los
-algoritmos. La bibliografía académica del curso deberá completarse con las
-fuentes que ambos utilicen para preparar la defensa.
+algoritmos.
+
+## Bibliografía
+
+- Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2009). *Introduction
+  to Algorithms* (3.ª ed.). MIT Press. — Capítulos de BFS/DFS, componentes
+  conexas, Dijkstra, Bellman-Ford, árboles de expansión mínima y flujo máximo.
+- Kleinberg, J., & Tardos, É. (2006). *Algorithm Design*. Addison-Wesley. —
+  Capítulo 7 (pareos y teorema de Hall) y capítulo 7.13 (algoritmo húngaro).
+- Kosaraju, S. R. (1978). *Strong-connectivity algorithm* (no publicado
+  formalmente; referenciado en Cormen et al., sección sobre SCC).
+- Kuhn, H. W. (1955). The Hungarian method for the assignment problem.
+  *Naval Research Logistics Quarterly*, 2(1-2), 83-97.
+- West, D. B. (2001). *Introduction to Graph Theory* (2.ª ed.). Prentice Hall.
+  — Grafos bipartitos, pareos y teorema de Hall.
+- Material y notas de clase de Estructuras de Datos, 2026, sobre
+  representación de grafos y recorridos.
